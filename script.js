@@ -73,14 +73,6 @@
       if (todayCard) {
         todayCard.classList.add("is-today");
       }
-    } else if (month === 11 && day < 9) {
-      const diff = 9 - day;
-      const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-      const diffBn = String(diff)
-        .split("")
-        .map((ch) => bnDigits[Number(ch)] ?? ch)
-        .join("");
-      eventStatusBadge.textContent = `৯–১১ ডিসেম্বর • র‍্যাগ উৎসব (আর মাত্র ${diffBn} দিন)`;
     } else {
       eventStatusBadge.textContent = "৯–১১ ডিসেম্বর • র‍্যাগ উৎসব";
     }
