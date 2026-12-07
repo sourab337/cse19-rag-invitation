@@ -362,7 +362,7 @@ body {
 /* Wax Seal */
 .wax-seal {
   position: absolute;
-  top: 54%;
+  top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 6;
@@ -901,53 +901,65 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  width: min(260px, 75%);
-  margin-bottom: 10px;
+  gap: 14px;
+  width: min(320px, 80%);
+  margin-bottom: 14px;
 }
 
 .sig-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(184, 146, 79, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, rgba(184, 146, 79, 0.7));
+}
+
+.sig-line:last-child {
+  background: linear-gradient(90deg, rgba(184, 146, 79, 0.7), transparent);
 }
 
 .sig-crest-mini {
-  width: 22px;
-  height: 22px;
+  width: 30px;
+  height: 30px;
   object-fit: contain;
-  opacity: 0.85;
-}
-
-.sig-code {
-  font-family: var(--font-display-en);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--gold-dark);
+  opacity: 0.9;
 }
 
 .sig-affection {
+  margin: 0 0 2px;
+  font-family: var(--font-serif-bn);
+  font-size: clamp(0.98rem, 1.8vw, 1.06rem);
+  font-weight: 500;
+  color: var(--gold-dark);
+}
+
+.sig-batch {
   margin: 0 0 4px;
   font-family: var(--font-serif-bn);
-  font-size: 1.06rem;
+  font-size: clamp(1.22rem, 2.4vw, 1.4rem);
   font-weight: 700;
+  line-height: 1.4;
   color: var(--plum-ink);
 }
 
-.sig-batch,
 .sig-dept,
 .sig-univ {
   margin: 0;
-  font-size: clamp(0.92rem, 1.8vw, 1.02rem);
-  line-height: 1.55;
-  color: #42304d;
+  font-size: clamp(0.88rem, 1.7vw, 0.98rem);
+  line-height: 1.6;
   font-weight: 500;
+  color: var(--plum-mid);
 }
 
-.sig-dept {
-  font-weight: 700;
-  color: var(--plum-ink);
+.sig-code {
+  margin-top: 10px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 146, 79, 0.35);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold-dark);
+  background: rgba(255, 253, 249, 0.6);
 }
 
 /* ==========================================================================
@@ -1118,6 +1130,15 @@ body {
 }
 
 @media (max-width: 460px) {
+  /* Bottom fold is too narrow here for the long university name (shown on the card instead) */
+  .env-univ {
+    display: none;
+  }
+
+  .wax-seal {
+    top: 36%;
+  }
+
   .dept-kicker {
     padding: 2px 6px;
     gap: 6px;
