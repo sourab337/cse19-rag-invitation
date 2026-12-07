@@ -80,9 +80,9 @@
         .split("")
         .map((ch) => bnDigits[Number(ch)] ?? ch)
         .join("");
-      eventStatusBadge.textContent = `৯–১১ ডিসেম্বর • কেন্দ্রীয় র‍্যাগ উৎসব (আর মাত্র ${diffBn} দিন)`;
+      eventStatusBadge.textContent = `৯–১১ ডিসেম্বর • র‍্যাগ উৎসব (আর মাত্র ${diffBn} দিন)`;
     } else {
-      eventStatusBadge.textContent = "৯–১১ ডিসেম্বর • কেন্দ্রীয় র‍্যাগ উৎসব";
+      eventStatusBadge.textContent = "৯–১১ ডিসেম্বর • র‍্যাগ উৎসব";
     }
   }
 
