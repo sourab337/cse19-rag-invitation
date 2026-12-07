@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="sealBg" cx="0.35" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#D4AF6A" />
+      <stop offset="60%" stop-color="#A88240" />
+      <stop offset="100%" stop-color="#6F5122" />
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#4A3556" />
+  <circle cx="32" cy="32" r="22" fill="url(#sealBg)" stroke="#F3E2B8" stroke-width="1.5" />
+  <circle cx="32" cy="32" r="17" fill="none" stroke="#FFF4D8" stroke-width="0.9" stroke-dasharray="2 2" />
+  <text x="32" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#2F1D3A">CSE</text>
+</svg>

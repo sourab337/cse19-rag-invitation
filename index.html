@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সাদর আমন্ত্রণ — র‍্যাগ উৎসব ২০২১-২২ | সিএসই বিভাগ, মাভাবিপ্রবি</title>
+  <meta
+    name="description"
+    content="বিদায় নয়, স্মৃতির রঙে রাঙানো এক উৎসব! ২০২১-২২ শিক্ষাবর্ষের র‍্যাগ উৎসব (৯–১১ ডিসেম্বর) উপলক্ষে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং (সিএসই) বিভাগ, মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ের পক্ষ থেকে সাদর আমন্ত্রণ।"
+  />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="সাদর আমন্ত্রণ — র‍্যাগ উৎসব ২০২১-২২ | সিএসই বিভাগ" />
+  <meta
+    property="og:description"
+    content="৯–১১ ডিসেম্বর | তিন দিনব্যাপী আনন্দ-উৎসব। কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং (সিএসই) বিভাগ, মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়।"
+  />
+  <meta name="theme-color" content="#4A3556" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Bengali & Display Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Floating Petals / Sparkles Canvas -->
+  <canvas id="petalCanvas" class="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Background Glows -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <main class="viewport-stage">
+    <!-- ==================== STAGE 1: ENVELOPE ==================== -->
+    <section
+      id="envelopeStage"
+      class="envelope-stage is-active"
+      aria-label="আমন্ত্রণপত্রের খাম"
+    >
+      <div class="envelope-intro-caption">
+        <span class="cse-pill">
+          <span class="cse-pill-dot" aria-hidden="true"></span>
+          <span>DEPT. OF CSE &bull; MBSTU</span>
+        </span>
+        <p class="intro-sub">আপনার জন্য একটি বিশেষ আমন্ত্রণ রয়েছে</p>
+      </div>
+
+      <div
+        id="envelopeWrapper"
+        class="envelope-wrapper"
+        role="button"
+        tabindex="0"
+        aria-label="আমন্ত্রণপত্রের খামটি খুলুন"
+      >
+        <!-- Soft drop shadow -->
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <div class="envelope">
+          <!-- Back layer -->
+          <div class="envelope-back"></div>
+
+          <!-- Peeking letter preview inside envelope -->
+          <div class="envelope-letter-peek" aria-hidden="true">
+            <div class="peek-gold-line"></div>
+            <span class="peek-title">সাদর আমন্ত্রণ</span>
+            <span class="peek-sub">র‍্যাগ উৎসব &bull; ২০২১-২২</span>
+          </div>
+
+          <!-- Left, right & bottom envelope folds -->
+          <div class="envelope-pocket-left" aria-hidden="true"></div>
+          <div class="envelope-pocket-right" aria-hidden="true"></div>
+          <div class="envelope-pocket-bottom" aria-hidden="true">
+            <div class="envelope-address">
+              <p class="env-univ">মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়</p>
+              <p class="env-dept">কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ</p>
+              <p class="env-guest" id="envelopeGuestLine">সম্মানিত অতিথিবৃন্দ সমীপে</p>
+            </div>
+          </div>
+
+          <!-- Top flap -->
+          <div class="envelope-flap" aria-hidden="true">
+            <div class="flap-inner-trim"></div>
+          </div>
+
+          <!-- Wax Seal Button -->
+          <button
+            id="openSealBtn"
+            type="button"
+            class="wax-seal"
+            aria-label="মোমের সিল ভেঙে চিঠি খুলুন"
+          >
+            <span class="wax-seal-ring"></span>
+            <span class="wax-seal-core">
+              <span class="seal-monogram">CSE</span>
+              <span class="seal-year">২১-২২</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="open-hint-wrap">
+        <button id="openEnvelopeTextBtn" type="button" class="open-cta-btn">
+          <span>খামটি খুলুন</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+        <p class="tap-note">সিলে বা বাটনে ক্লিক করে ইনভাইটেশন লেটার দেখুন</p>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: INVITATION CARD ==================== -->
+    <section
+      id="letterStage"
+      class="letter-stage"
+      aria-label="র‍্যাগ উৎসব আমন্ত্রণপত্র"
+      aria-hidden="true"
+    >
+      <article class="invitation-card" id="invitationCard">
+        <!-- Double Antique Gold Frame -->
+        <div class="card-frame-outer" aria-hidden="true"></div>
+        <div class="card-frame-inner" aria-hidden="true"></div>
+
+        <!-- Subtle CSE Circuit-Filigree Watermark -->
+        <svg class="cse-watermark" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+          <circle cx="200" cy="200" r="145" stroke="currentColor" stroke-width="0.7" stroke-dasharray="4 6" />
+          <circle cx="200" cy="200" r="110" stroke="currentColor" stroke-width="0.5" />
+          <path d="M90 200 H130 L150 180 H180 M220 220 H250 L270 200 H310" stroke="currentColor" stroke-width="0.7" />
+          <path d="M200 90 V130 L220 150 V175 M180 225 V250 L200 270 V310" stroke="currentColor" stroke-width="0.7" />
+          <circle cx="130" cy="200" r="3" fill="currentColor" />
+          <circle cx="270" cy="200" r="3" fill="currentColor" />
+          <circle cx="200" cy="130" r="3" fill="currentColor" />
+          <circle cx="200" cy="270" r="3" fill="currentColor" />
+        </svg>
+
+        <!-- Corner Botanical Watercolor SVGs (Top-Left, Top-Right, Bottom-Left, Bottom-Right) -->
+        <!-- Top-Left Soft Cream & Blush Floral -->
+        <svg class="floral-corner floral-tl" viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="washTL1" cx="0.25" cy="0.25" r="0.75">
+              <stop offset="0%" stop-color="#DFC8DC" stop-opacity="0.78" />
+              <stop offset="55%" stop-color="#EBDCE8" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#FBF8F3" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="washTL2" cx="0.3" cy="0.3" r="0.7">
+              <stop offset="0%" stop-color="#B9A4C7" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#B9A4C7" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="leafTL" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8A9B8E" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#B7C4B8" stop-opacity="0.25" />
+            </linearGradient>
+          </defs>
+          <circle cx="72" cy="70" r="105" fill="url(#washTL1)" />
+          <circle cx="138" cy="45" r="78" fill="url(#washTL2)" />
+          <!-- Watercolor Leaves -->
+          <path d="M128 38 C162 18, 198 22, 212 38 C184 54, 152 54, 128 38 Z" fill="url(#leafTL)" />
+          <path d="M150 56 C188 46, 224 58, 232 76 C200 84, 170 74, 150 56 Z" fill="url(#leafTL)" opacity="0.75" />
+          <path d="M30 132 C18 168, 22 204, 40 220 C56 190, 52 156, 30 132 Z" fill="url(#leafTL)" />
+          <path d="M56 144 C56 180, 68 210, 88 218 C92 186, 80 158, 56 144 Z" fill="url(#leafTL)" opacity="0.65" />
+          <!-- Gold fine botanical stems + CSE micro-nodes -->
+          <path d="M15 15 Q95 30 165 82" stroke="#B8965A" stroke-width="0.9" stroke-opacity="0.55" />
+          <path d="M18 22 Q44 102 82 178" stroke="#B8965A" stroke-width="0.9" stroke-opacity="0.55" />
+          <circle cx="165" cy="82" r="2.2" fill="#C7A464" opacity="0.7" />
+          <circle cx="82" cy="178" r="2.2" fill="#C7A464" opacity="0.7" />
+          <!-- Cream/Blush Blossom 1 -->
+          <g transform="translate(68 62)">
+            <ellipse cx="0" cy="-24" rx="15" ry="24" fill="#FFFDF9" fill-opacity="0.92" stroke="#D8C2C8" stroke-width="0.7" />
+            <ellipse cx="23" cy="-8" rx="15" ry="23" transform="rotate(72 23 -8)" fill="#FAF2F4" fill-opacity="0.9" stroke="#D8C2C8" stroke-width="0.7" />
+            <ellipse cx="14" cy="20" rx="15" ry="23" transform="rotate(144 14 20)" fill="#FFFDF9" fill-opacity="0.92" stroke="#D8C2C8" stroke-width="0.7" />
+            <ellipse cx="-14" cy="20" rx="15" ry="23" transform="rotate(216 -14 20)" fill="#FAF2F4" fill-opacity="0.9" stroke="#D8C2C8" stroke-width="0.7" />
+            <ellipse cx="-23" cy="-8" rx="15" ry="23" transform="rotate(288 -23 -8)" fill="#FFFDF9" fill-opacity="0.92" stroke="#D8C2C8" stroke-width="0.7" />
+            <circle cx="0" cy="0" r="8" fill="#E8C688" fill-opacity="0.85" />
+            <circle cx="-3" cy="-2" r="1.6" fill="#7D586F" />
+            <circle cx="4" cy="-1" r="1.6" fill="#7D586F" />
+            <circle cx="0" cy="4" r="1.6" fill="#7D586F" />
+          </g>
+          <!-- Secondary Blossom -->
+          <g transform="translate(122 36) scale(0.66)">
+            <ellipse cx="0" cy="-20" rx="13" ry="20" fill="#FFFDF9" fill-opacity="0.88" stroke="#D8C2C8" stroke-width="0.8" />
+            <ellipse cx="19" cy="-6" rx="13" ry="20" transform="rotate(72 19 -6)" fill="#F7ECF0" fill-opacity="0.88" stroke="#D8C2C8" stroke-width="0.8" />
+            <ellipse cx="12" cy="16" rx="13" ry="20" transform="rotate(144 12 16)" fill="#FFFDF9" fill-opacity="0.88" stroke="#D8C2C8" stroke-width="0.8" />
+            <ellipse cx="-12" cy="16" rx="13" ry="20" transform="rotate(216 -12 16)" fill="#F7ECF0" fill-opacity="0.88" stroke="#D8C2C8" stroke-width="0.8" />
+            <ellipse cx="-19" cy="-6" rx="13" ry="20" transform="rotate(288 -19 -6)" fill="#FFFDF9" fill-opacity="0.88" stroke="#D8C2C8" stroke-width="0.8" />
+            <circle cx="0" cy="0" r="6" fill="#D4AF6A" />
+          </g>
+        </svg>
+
+        <!-- Top-Right Deep Plum Watercolor & Gold Line-Art -->
+        <svg class="floral-corner floral-tr" viewBox="0 0 340 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="plumTR1" cx="0.65" cy="0.3" r="0.65">
+              <stop offset="0%" stop-color="#3F2D4F" stop-opacity="0.86" />
+              <stop offset="52%" stop-color="#694E78" stop-opacity="0.62" />
+              <stop offset="100%" stop-color="#694E78" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="plumTR2" cx="0.5" cy="0.5" r="0.6">
+              <stop offset="0%" stop-color="#8A6384" stop-opacity="0.62" />
+              <stop offset="65%" stop-color="#C8AEC7" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#FBF8F3" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="plumTR3" cx="0.5" cy="0.5" r="0.6">
+              <stop offset="0%" stop-color="#A8B4CC" stop-opacity="0.52" />
+              <stop offset="100%" stop-color="#FBF8F3" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <path d="M120 0 C170 42, 220 90, 340 165 L340 0 Z" fill="url(#plumTR1)" />
+          <circle cx="220" cy="74" r="92" fill="url(#plumTR2)" />
+          <circle cx="288" cy="158" r="88" fill="url(#plumTR3)" />
+          <circle cx="272" cy="54" r="64" fill="#3B2B4B" fill-opacity="0.45" />
+          <!-- Watercolor splatter dots -->
+          <circle cx="148" cy="68" r="2.2" fill="#6D4C7D" fill-opacity="0.55" />
+          <circle cx="164" cy="92" r="1.5" fill="#6D4C7D" fill-opacity="0.45" />
+          <circle cx="255" cy="186" r="2.5" fill="#7C5E8A" fill-opacity="0.45" />
+          <circle cx="236" cy="162" r="1.4" fill="#B8965A" fill-opacity="0.7" />
+          <!-- Delicate Gold Botanical Line Art + Geometric Spark -->
+          <path d="M168 18 C202 45, 224 85, 290 120" stroke="#DFC086" stroke-width="1.1" stroke-opacity="0.78" />
+          <path d="M210 10 C228 52, 260 72, 322 86" stroke="#DFC086" stroke-width="0.9" stroke-opacity="0.7" />
+          <path d="M242 62 C252 38, 272 28, 292 34 C278 52, 260 62, 242 62 Z" stroke="#E5C890" stroke-width="0.9" fill="none" opacity="0.82" />
+          <path d="M268 88 C286 74, 308 74, 322 86 C306 100, 286 100, 268 88 Z" stroke="#E5C890" stroke-width="0.9" fill="none" opacity="0.82" />
+          <circle cx="168" cy="18" r="2.4" fill="#E5C890" opacity="0.85" />
+          <circle cx="290" cy="120" r="2.4" fill="#E5C890" opacity="0.85" />
+        </svg>
+
+        <!-- Bottom-Left Lavender & Slate Watercolor -->
+        <svg class="floral-corner floral-bl" viewBox="0 0 300 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="washBL1" cx="0.25" cy="0.75" r="0.72">
+              <stop offset="0%" stop-color="#564366" stop-opacity="0.72" />
+              <stop offset="55%" stop-color="#9A89AC" stop-opacity="0.42" />
+              <stop offset="100%" stop-color="#FBF8F3" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="washBL2" cx="0.4" cy="0.6" r="0.65">
+              <stop offset="0%" stop-color="#B9C2D4" stop-opacity="0.58" />
+              <stop offset="100%" stop-color="#FBF8F3" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="52" cy="222" r="115" fill="url(#washBL1)" />
+          <circle cx="118" cy="238" r="85" fill="url(#washBL2)" />
+          <path d="M18 118 Q52 178 128 242" stroke="#D9BA7D" stroke-width="1" stroke-opacity="0.65" />
+          <path d="M44 196 C58 172, 80 164, 96 172 C82 192, 62 200, 44 196 Z" stroke="#E2C48A" stroke-width="0.9" fill="none" opacity="0.78" />
+          <circle cx="18" cy="118" r="2.2" fill="#D9BA7D" opacity="0.75" />
+          <circle cx="128" cy="242" r="2.2" fill="#D9BA7D" opacity="0.75" />
+        </svg>
+
+        <!-- Bottom-Right Deep Plum + Cream Blossom -->
+        <svg class="floral-corner floral-br" viewBox="0 0 340 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="washBR1" cx="0.7" cy="0.7" r="0.7">
+              <stop offset="0%" stop-color="#453257" stop-opacity="0.82" />
+              <stop offset="55%" stop-color="#876E96" stop-opacity="0.46" />
+              <stop offset="100%" stop-color="#FBF8F3" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="washBR2" cx="0.5" cy="0.5" r="0.65">
+              <stop offset="0%" stop-color="#A8B5CB" stop-opacity="0.58" />
+              <stop offset="100%" stop-color="#FBF8F3" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="270" cy="215" r="120" fill="url(#washBR1)" />
+          <circle cx="195" cy="222" r="88" fill="url(#washBR2)" />
+          <path d="M168 258 Q242 222 312 142" stroke="#DFC086" stroke-width="1" stroke-opacity="0.7" />
+          <!-- Cream Flower Accent Bottom Right -->
+          <g transform="translate(268 212) scale(0.95)">
+            <ellipse cx="0" cy="-22" rx="14" ry="22" fill="#FFFDF9" fill-opacity="0.92" stroke="#D5BEC6" stroke-width="0.7" />
+            <ellipse cx="21" cy="-7" rx="14" ry="22" transform="rotate(72 21 -7)" fill="#F9EFF2" fill-opacity="0.9" stroke="#D5BEC6" stroke-width="0.7" />
+            <ellipse cx="13" cy="18" rx="14" ry="22" transform="rotate(144 13 18)" fill="#FFFDF9" fill-opacity="0.92" stroke="#D5BEC6" stroke-width="0.7" />
+            <ellipse cx="-13" cy="18" rx="14" ry="22" transform="rotate(216 -13 18)" fill="#F9EFF2" fill-opacity="0.9" stroke="#D5BEC6" stroke-width="0.7" />
+            <ellipse cx="-21" cy="-7" rx="14" ry="22" transform="rotate(288 -21 -7)" fill="#FFFDF9" fill-opacity="0.92" stroke="#D5BEC6" stroke-width="0.7" />
+            <circle cx="0" cy="0" r="7.5" fill="#E6C27D" />
+            <circle cx="-2.5" cy="-2" r="1.4" fill="#5D4266" />
+            <circle cx="3" cy="0" r="1.4" fill="#5D4266" />
+            <circle cx="0" cy="3.2" r="1.4" fill="#5D4266" />
+          </g>
+        </svg>
+
+        <!-- ==================== CARD CONTENT ==================== -->
+        <div class="card-content">
+          <!-- Top Header -->
+          <header class="card-header reveal-item" style="--delay: 0.08s">
+            <div class="dept-kicker">
+              <span class="kicker-line"></span>
+              <span class="kicker-text">কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং (সিএসই) বিভাগ &bull; MBSTU</span>
+              <span class="kicker-line"></span>
+            </div>
+
+            <h1 class="main-title">সাদর আমন্ত্রণ</h1>
+
+            <!-- Optional dynamic guest greeting & live event status pill -->
+            <div class="header-meta-row">
+              <p class="guest-salutation" id="guestSalutation" hidden></p>
+              <span class="event-status-badge" id="eventStatusBadge">৯–১১ ডিসেম্বর &bull; তিন দিনব্যাপী উৎসব</span>
+            </div>
+          </header>
+
+          <!-- Main Two-Column Body (Desktop) / Stacked (Mobile) -->
+          <div class="card-grid">
+            <!-- Left Column: Heartfelt Message -->
+            <section class="message-column reveal-item" style="--delay: 0.22s" aria-label="আমন্ত্রণ বার্তা">
+              <h2 class="poem-subtitle">বিদায় নয়, স্মৃতির রঙে রাঙানো এক উৎসব!</h2>
+              <p class="body-copy">
+                সময়ের স্রোতে আরও একটি অধ্যায়ের শেষপ্রান্তে এসে দাঁড়িয়েছি আমরা।
+                বিশ্ববিদ্যালয়জীবনের হাসি-কান্না, দুষ্টুমি, বন্ধুত্ব আর অসংখ্য সুন্দর
+                স্মৃতির ঝুলিতে যোগ হতে যাচ্ছে আরও কিছু বিশেষ মুহূর্ত।
+                ২০২১-২২ শিক্ষাবর্ষের র‍্যাগ উৎসব উপলক্ষে আমরা আয়োজন করতে যাচ্ছি
+                তিন দিনব্যাপী আনন্দ-উৎসব।
+              </p>
+            </section>
+
+            <!-- Right Column: Program Schedule -->
+            <aside class="schedule-column reveal-item" style="--delay: 0.34s" aria-label="উৎসবের আয়োজন">
+              <div class="schedule-heading-wrap">
+                <h2 class="schedule-heading">উৎসবের আয়োজন</h2>
+                <div class="heading-ornament" aria-hidden="true">
+                  <span></span><span class="diamond"></span><span></span>
+                </div>
+              </div>
+
+              <ul class="schedule-list">
+                <li class="schedule-card" data-day="9">
+                  <div class="schedule-icon" aria-hidden="true">
+                    <!-- Cake / Color fest icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path>
+                      <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path>
+                      <path d="M2 21h20"></path>
+                      <path d="M7 8v3"></path>
+                      <path d="M12 8v3"></path>
+                      <path d="M17 8v3"></path>
+                      <path d="M7 4h.01"></path>
+                      <path d="M12 4h.01"></path>
+                      <path d="M17 4h.01"></path>
+                    </svg>
+                  </div>
+                  <div class="schedule-details">
+                    <span class="schedule-date">৯ ডিসেম্বর | প্রথম দিন</span>
+                    <strong class="schedule-title">কেক কাটা ও কালার ফেস্ট</strong>
+                  </div>
+                </li>
+
+                <li class="schedule-card" data-day="10">
+                  <div class="schedule-icon" aria-hidden="true">
+                    <!-- Cultural evening / Stage lamp icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path>
+                    </svg>
+                  </div>
+                  <div class="schedule-details">
+                    <span class="schedule-date">১০ ডিসেম্বর | দ্বিতীয় দিন</span>
+                    <strong class="schedule-title">সাংস্কৃতিক সন্ধ্যা</strong>
+                  </div>
+                </li>
+
+                <li class="schedule-card" data-day="11">
+                  <div class="schedule-icon" aria-hidden="true">
+                    <!-- Grand Rag Concert / Music icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 18V5l12-2v13"></path>
+                      <circle cx="6" cy="18" r="3"></circle>
+                      <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div class="schedule-details">
+                    <span class="schedule-date">১১ ডিসেম্বর | তৃতীয় দিন</span>
+                    <strong class="schedule-title">গ্র্যান্ড র‍্যাগ কনসার্ট</strong>
+                  </div>
+                </li>
+              </ul>
+            </aside>
+          </div>
+
+          <!-- Closing Invitation Paragraph -->
+          <section class="closing-section reveal-item" style="--delay: 0.46s" aria-label="সমাপনী আমন্ত্রণ">
+            <p class="closing-copy">
+              আমাদের বিশ্ববিদ্যালয়জীবনের এই বিশেষ আয়োজনকে আরও আনন্দময় ও স্মরণীয় করে তুলতে
+              আপনার উপস্থিতি একান্তভাবে কাম্য। আপনাদের ভালোবাসা ও অংশগ্রহণ আমাদের এই
+              ছোট্ট আয়োজনকে পূর্ণতা দেবে।
+            </p>
+            <p class="closing-highlight">
+              তাই, আমাদের আনন্দের এই আয়োজনে আপনাকে জানাই আন্তরিক আমন্ত্রণ।
+            </p>
+          </section>
+
+          <!-- Signature Footer -->
+          <footer class="card-footer reveal-item" style="--delay: 0.56s">
+            <div class="signature-divider" aria-hidden="true">
+              <span class="sig-line"></span>
+              <span class="sig-code">&lt;/CSE&gt;</span>
+              <span class="sig-line"></span>
+            </div>
+            <p class="sig-affection">সস্নেহে,</p>
+            <p class="sig-batch">২০২১-২২ শিক্ষাবর্ষের শিক্ষার্থীবৃন্দ,</p>
+            <p class="sig-dept">কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ</p>
+            <p class="sig-univ">মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়</p>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Discreet Action Bar Outside Card (Hidden in Print) -->
+      <div class="action-bar no-print">
+        <button id="replayEnvelopeBtn" type="button" class="action-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>খামে ফিরুন</span>
+        </button>
+
+        <button id="personalizeBtn" type="button" class="action-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span>অতিথির নামে লিংক তৈরি</span>
+        </button>
+
+        <button id="printCardBtn" type="button" class="action-btn action-btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" x2="12" y1="15" y2="3"></line>
+          </svg>
+          <span>PDF / প্রিন্ট সেভ</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Optional Personalize Guest Link Modal -->
+  <div id="linkModal" class="link-modal no-print" hidden role="dialog" aria-modal="true" aria-labelledby="linkModalTitle">
+    <div class="link-modal-backdrop" id="closeModalBackdrop"></div>
+    <div class="link-modal-box">
+      <button type="button" class="modal-close-x" id="closeModalBtn" aria-label="বন্ধ করুন">&times;</button>
+      <h3 id="linkModalTitle" class="modal-title">ব্যক্তিগত আমন্ত্রণ লিংক তৈরি করুন</h3>
+      <p class="modal-desc">
+        অতিথির নাম লিখলে (যেমন: <em>রহমান স্যার</em> বা <em>প্রিয় সিনিয়র</em>) খাম ও কার্ডে তাঁর নামসহ সুন্দর আমন্ত্রণ দেখাবে।
+      </p>
+      <div class="modal-input-row">
+        <input
+          id="guestNameInput"
+          type="text"
+          class="modal-input"
+          placeholder="অতিথির নাম লিখুন (খালি রাখলে সাধারণ লিংক)"
+          maxlength="48"
+        />
+      </div>
+      <div class="modal-actions">
+        <button id="copyCustomLinkBtn" type="button" class="action-btn action-btn-primary modal-copy-btn">
+          লিংক কপি করুন
+        </button>
+        <button id="previewCustomLinkBtn" type="button" class="action-btn">
+          প্রিভিউ দেখুন
+        </button>
+      </div>
+      <p id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
