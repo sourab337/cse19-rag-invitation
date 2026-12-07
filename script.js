@@ -37,13 +37,15 @@
 
   function applyGuestName(name) {
     if (name) {
-      guestSalutation.textContent = `স্নেহের ${name},`;
+      guestSalutation.textContent = `প্রিয় ${name},`;
       guestSalutation.hidden = false;
-      envelopeGuestLine.textContent = `স্নেহের ${name} সমীপে`;
+      envelopeGuestLine.textContent = `প্রিয় ${name} সমীপে`;
+      envelopeGuestLine.hidden = false;
     } else {
       guestSalutation.textContent = "";
       guestSalutation.hidden = true;
-      envelopeGuestLine.textContent = "স্নেহের জুনিয়রদের প্রতি";
+      envelopeGuestLine.textContent = "";
+      envelopeGuestLine.hidden = true;
     }
   }
 
