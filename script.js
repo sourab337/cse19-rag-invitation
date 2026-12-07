@@ -37,13 +37,13 @@
 
   function applyGuestName(name) {
     if (name) {
-      guestSalutation.textContent = `প্রিয় ${name},`;
+      guestSalutation.textContent = `স্নেহের ${name},`;
       guestSalutation.hidden = false;
-      envelopeGuestLine.textContent = `সম্মানিত ${name} সমীপে`;
+      envelopeGuestLine.textContent = `স্নেহের ${name} সমীপে`;
     } else {
       guestSalutation.textContent = "";
       guestSalutation.hidden = true;
-      envelopeGuestLine.textContent = "সম্মানিত অতিথিবৃন্দ সমীপে";
+      envelopeGuestLine.textContent = "স্নেহের জুনিয়রদের প্রতি";
     }
   }
 
@@ -78,9 +78,9 @@
         .split("")
         .map((ch) => bnDigits[Number(ch)] ?? ch)
         .join("");
-      eventStatusBadge.textContent = `৯–১১ ডিসেম্বর • আর মাত্র ${diffBn} দিন বাকি`;
+      eventStatusBadge.textContent = `৯–১১ ডিসেম্বর • কেন্দ্রীয় র‍্যাগ উৎসব (আর মাত্র ${diffBn} দিন)`;
     } else {
-      eventStatusBadge.textContent = "৯–১১ ডিসেম্বর • তিন দিনব্যাপী উৎসব";
+      eventStatusBadge.textContent = "৯–১১ ডিসেম্বর • কেন্দ্রীয় র‍্যাগ উৎসব";
     }
   }
 
@@ -375,3 +375,4 @@
     showLetterImmediately();
   }
 })();
+
